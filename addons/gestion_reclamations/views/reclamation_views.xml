@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue Formulaire -->
+    <record id="view_reclamation_form" model="ir.ui.view">
+        <field name="name">gestion.reclamation.form</field>
+        <field name="model">gestion.reclamation</field>
+        <field name="arch" type="xml">
+            <form string="Réclamation">
+                <header>
+                    <button name="action_set_en_cours" string="Mettre En cours" 
+                            type="object" class="oe_highlight" 
+                            invisible="statut != 'nouveau'"/>
+                    <button name="action_set_resolu" string="Marquer Résolu" 
+                            type="object" class="oe_highlight" 
+                            invisible="statut != 'en_cours'"/>
+                    <button name="action_set_ferme" string="Fermer" 
+                            type="object" 
+                            invisible="statut != 'resolu'"/>
+                    <field name="statut" widget="statusbar" 
+                           statusbar_visible="nouveau,en_cours,resolu,ferme"
+                           clickable="True"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="titre"/>
+                            <field name="employe_id"/>
+                            <field name="departement_id"/>
+                            <field name="name" placeholder="Ex: REC-001"/>
+                        </group>
+                        <group>
+                            <field name="priorite" widget="radio"/>
+                            <field name="date_creation"/>
+                            <field name="date_resolution"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Solution">
+                            <field name="commentaire"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Liste -->
+    <record id="view_reclamation_tree" model="ir.ui.view">
+        <field name="name">gestion.reclamation.tree</field>
+        <field name="model">gestion.reclamation</field>
+        <field name="arch" type="xml">
+            <tree string="Réclamations">
+                <field name="name"/>
+                <field name="titre"/>
+                <field name="employe_id"/>
+                <field name="departement_id"/>
+                <field name="priorite" widget="badge" 
+                       decoration-danger="priorite == 'haute'"
+                       decoration-warning="priorite == 'moyenne'"
+                       decoration-info="priorite == 'faible'"/>
+                <field name="statut" widget="badge"
+                       decoration-info="statut == 'nouveau'"
+                       decoration-warning="statut == 'en_cours'"
+                       decoration-success="statut == 'resolu'"
+                       decoration-muted="statut == 'ferme'"/>
+                <field name="date_creation"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Recherche -->
+    <record id="view_reclamation_search" model="ir.ui.view">
+        <field name="name">gestion.reclamation.search</field>
+        <field name="model">gestion.reclamation</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Réclamations">
+                <field name="titre"/>
+                <field name="employe_id"/>
+                <field name="departement_id"/>
+                <filter name="nouveau" string="Nouveau" 
+                        domain="[('statut','=','nouveau')]"/>
+                <filter name="en_cours" string="En cours" 
+                        domain="[('statut','=','en_cours')]"/>
+                <filter name="haute_priorite" string="Haute priorité" 
+                        domain="[('priorite','=','haute')]"/>
+                <group expand="0" string="Grouper par">
+                    <filter name="group_statut" string="Statut" 
+                            context="{'group_by':'statut'}"/>
+                    <filter name="group_priorite" string="Priorité" 
+                            context="{'group_by':'priorite'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_reclamation" model="ir.actions.act_window">
+        <field name="name">Réclamations</field>
+        <field name="res_model">gestion.reclamation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

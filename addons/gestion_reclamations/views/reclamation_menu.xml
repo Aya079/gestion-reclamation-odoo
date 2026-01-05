@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Menu principal -->
+    <menuitem id="menu_reclamation_root" 
+              name="Réclamations" 
+              sequence="10"/>
+
+    <!-- Sous-menu -->
+    <menuitem id="menu_reclamation_main" 
+              name="Réclamations" 
+              parent="menu_reclamation_root" 
+              action="action_reclamation" 
+              sequence="10"/>
+
+</odoo>
